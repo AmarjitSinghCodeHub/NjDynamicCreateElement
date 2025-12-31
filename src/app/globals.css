@@ -1,8 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --topX:0;
+  --topY:0;
 }
 
 @theme inline {
@@ -10,6 +13,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-manRope:"Manrope";
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +23,27 @@
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base{
+  body{
+    @apply w-full h-screen bg-zinc-800 text-zinc-200 font-manRope text-[10pt]
+     flex justify-center items-center relative;
+  }
 }
+
+@layer components{
+  .divCenterContent{
+    @apply w-[200px] h-[200px] bg-zinc-700 text-zinc-200 flex justify-center items-center;
+  }
+
+  .btn{
+    @apply w-auto h-auto px-3 py-1.5 bg-amber-600 text-amber-100 text-[9pt] text-center rounded-3xl cursor-pointer tracking-wider;
+  }
+
+  .tipsDiv{
+    @apply w-[120px] h-[180px] bg-green-300 text-green-100 
+    rounded-2xl absolute;
+  }
+
+
+}
+
